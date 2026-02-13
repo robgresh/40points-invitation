@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>40 Points Invitation Versions</title>
+    <style>
+      :root {
+        --bg: #f4efe4;
+        --panel: #fffaf1;
+        --ink: #2a2214;
+        --accent: #916600;
+        --line: #ddcfac;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top right, #fff6df, var(--bg) 42%, #e8dfcb);
+        min-height: 100vh;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        gap: 1rem;
+        min-height: 100vh;
+        padding: 1rem;
+      }
+
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(34, 27, 16, 0.08);
+      }
+
+      aside {
+        padding: 1rem;
+      }
+
+      h1 {
+        margin: 0 0 0.4rem 0;
+        font-size: 1.2rem;
+      }
+
+      p {
+        margin: 0 0 1rem 0;
+        line-height: 1.35;
+      }
+
+      .version-list {
+        display: grid;
+        gap: 0.45rem;
+      }
+
+      .version-btn {
+        width: 100%;
+        text-align: left;
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 0.55rem 0.65rem;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .version-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .version-btn.active {
+        background: #fff5db;
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+
+      .actions {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .actions button,
+      .actions a {
+        border: 1px solid var(--line);
+        background: #fff;
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 0.45rem 0.6rem;
+        text-decoration: none;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      .actions button:hover,
+      .actions a:hover {
+        border-color: var(--accent);
+      }
+
+      main {
+        padding: 0.75rem;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        gap: 0.75rem;
+      }
+
+      .current {
+        padding: 0.65rem 0.8rem;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid var(--line);
+      }
+
+      iframe {
+        width: 100%;
+        height: calc(100vh - 7rem);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+      }
+
+      @media (max-width: 920px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        iframe {
+          height: 68vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="panel">
+        <h1>Invitation Versions</h1>
+        <p>Ordered oldest to newest. Select one to preview.</p>
+        <div class="version-list" id="versionList"></div>
+        <div class="actions">
+          <button type="button" id="prevBtn">Previous</button>
+          <button type="button" id="nextBtn">Next</button>
+          <a id="openLink" href="versions/invitation-mockup.html" target="_blank" rel="noopener">Open file</a>
+        </div>
+      </aside>
+      <main class="panel">
+        <div class="current" id="currentLabel">Loading...</div>
+        <iframe id="previewFrame" src="versions/invitation-mockup.html" title="Invitation version preview"></iframe>
+      </main>
+    </div>
+
+    <script>
+      const versions = [
+        { label: "01 - invitation-mockup", file: "invitation-mockup.html" },
+        { label: "02 - invitation-mockup", file: "02-invitation-mockup.html" },
+        { label: "03 - invitation-mockup", file: "03-invitation-mockup.html" },
+        { label: "04 - invitation-mockup", file: "04-invitation-mockup.html" },
+        { label: "05 - invitation-mockup", file: "05-invitation-mockup.html" },
+        { label: "06 - invitation-mockup", file: "06-invitation-mockup.html" },
+        { label: "07 - invitation-mockup", file: "07-invitation-mockup.html" },
+        { label: "08 - invitation-mockup", file: "08-invitation-mockup.html" },
+        { label: "08b - invitation-mockup", file: "08b-invitation-mockup.html" },
+        { label: "08c - invitation-mockup", file: "08c-invitation-mockup.html" },
+        { label: "08d - invitation-mockup", file: "08d-invitation-mockup.html" }
+      ];
+
+      const versionList = document.getElementById("versionList");
+      const previewFrame = document.getElementById("previewFrame");
+      const currentLabel = document.getElementById("currentLabel");
+      const openLink = document.getElementById("openLink");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      let currentIndex = 0;
+      const buttons = [];
+
+      function renderButtons() {
+        versions.forEach((version, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "version-btn";
+          button.textContent = version.label;
+          button.addEventListener("click", () => selectVersion(index));
+          buttons.push(button);
+          versionList.appendChild(button);
+        });
+      }
+
+      function selectVersion(index) {
+        currentIndex = index;
+        const selected = versions[currentIndex];
+        const path = `versions/${selected.file}`;
+
+        previewFrame.src = path;
+        currentLabel.textContent = `${selected.label} (${selected.file})`;
+        openLink.href = path;
+
+        buttons.forEach((button, idx) => {
+          button.classList.toggle("active", idx === currentIndex);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === versions.length - 1;
+      }
+
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) {
+          selectVersion(currentIndex - 1);
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex < versions.length - 1) {
+          selectVersion(currentIndex + 1);
+        }
+      });
+
+      renderButtons();
+      selectVersion(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grace Prep 40 Points Invitation Mockup V06</title>
+  <style>
+    :root {
+      --gold: #f7d483;
+      --gold-strong: #f3c45f;
+      --ink: #0a1a2e;
+      --line: rgba(247, 212, 131, 0.55);
+      --panel: rgba(5, 14, 25, 0.62);
+      --panel-strong: rgba(3, 10, 19, 0.78);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Avenir Next", "Segoe UI", "Trebuchet MS", sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(247, 212, 131, 0.18), transparent 36%),
+        radial-gradient(circle at 85% 90%, rgba(35, 83, 144, 0.24), transparent 38%),
+        linear-gradient(120deg, #06111e, #0d1f34 52%, #1f3b63);
+      padding: 2rem 1rem 3rem;
+    }
+
+    .wrap {
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-family: "Baskerville", "Garamond", "Times New Roman", serif;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .header p {
+      margin: 0.35rem 0 0;
+      color: #d5e5ff;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .side {
+      position: relative;
+      width: min(100%, 900px);
+      aspect-ratio: 3 / 2;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-inline: auto;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+      background: #111;
+    }
+
+    .side::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("Parting of the seas at sunset.png");
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.03);
+      z-index: -3;
+    }
+
+    .side::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(5, 17, 35, 0.28) 0%, rgba(8, 24, 46, 0.72) 70%, rgba(3, 10, 20, 0.88) 100%),
+        radial-gradient(circle at 50% 33%, rgba(247, 170, 67, 0.24), transparent 42%);
+    }
+
+    .label {
+      position: absolute;
+      top: 0.6rem;
+      left: 0.7rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ebf2ff;
+      background: rgba(5, 18, 34, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 0.22rem 0.6rem;
+      backdrop-filter: blur(3px);
+    }
+
+    .version-stamp {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.7rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #fff5da;
+      background: rgba(120, 76, 17, 0.86);
+      border: 1px solid rgba(255, 230, 171, 0.58);
+      border-radius: 999px;
+      padding: 0.24rem 0.62rem;
+      font-weight: 700;
+      backdrop-filter: blur(3px);
+    }
+
+    .front {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      height: 100%;
+      padding: 1.2rem 1.2rem 1rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 0.35rem;
+      width: min(96%, 700px);
+    }
+
+    .kicker {
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 0.66rem;
+      color: #eaf3ff;
+      border-top: 1px solid rgba(247, 212, 131, 0.5);
+      border-bottom: 1px solid rgba(247, 212, 131, 0.5);
+      padding: 0.38rem 0.5rem;
+      width: 100%;
+    }
+
+    .hero h2 {
+      margin: 1.1rem 0 0.34rem;
+      line-height: 1.04;
+      font-family: "Baskerville", "Garamond", serif;
+      color: var(--gold);
+      font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+      text-wrap: balance;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .date {
+      margin: 0.1rem 0 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      color: #ffe7ab;
+      font-family: "Baskerville", "Garamond", serif;
+    }
+
+    .front-subtitle {
+      margin: 0.7rem 0 0;
+      font-size: 1.08rem;
+      color: #f7f9ff;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .logo-lockup {
+      margin-bottom: 0.25rem;
+      text-align: center;
+      width: min(76%, 460px);
+    }
+
+    .logo-lockup img {
+      width: min(100%, 320px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+    }
+
+    .body-column {
+      display: none;
+    }
+
+    .back {
+      height: 100%;
+      padding: 1.4rem 1.25rem 1.05rem;
+    }
+
+    .back-grid {
+      height: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      border-radius: 14px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+    }
+
+    .row {
+      padding: 0.76rem 0.92rem;
+    }
+
+    .row + .row {
+      border-top: 1px solid rgba(247, 212, 131, 0.3);
+    }
+
+    .top-row {
+      text-align: center;
+    }
+
+    .top-row h2 {
+      margin: 0;
+      font-family: "Baskerville", "Garamond", serif;
+      font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+      color: var(--gold);
+      letter-spacing: 0.01em;
+    }
+
+    .top-row p {
+      margin: 0.22rem 0 0;
+      font-size: 0.78rem;
+      color: #e6f0ff;
+      letter-spacing: 0.02em;
+    }
+
+    .quad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1.15fr 0.85fr;
+      padding: 0;
+      min-height: 0;
+    }
+
+    .quad-cell {
+      padding: 0.74rem 0.84rem;
+      min-height: 0;
+    }
+
+    .quad-cell:nth-child(2),
+    .quad-cell:nth-child(4) {
+      border-left: 1px solid rgba(247, 212, 131, 0.3);
+    }
+
+    .quad-cell:nth-child(3),
+    .quad-cell:nth-child(4) {
+      border-top: 1px solid rgba(247, 212, 131, 0.3);
+    }
+
+    .quad-cell h3 {
+      margin: 0 0 0.3rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #d7e7ff;
+    }
+
+    .quad-cell p {
+      margin: 0;
+      font-size: 0.74rem;
+      line-height: 1.35;
+      color: #edf4ff;
+    }
+
+    .quad-cell .small {
+      margin-top: 0.28rem;
+      font-size: 0.68rem;
+      color: #d2e3ff;
+    }
+
+    .quad-cell.rsvp {
+      background: rgba(9, 25, 43, 0.34);
+      overflow: hidden;
+    }
+
+    .qr {
+      width: clamp(96px, 22%, 130px);
+      aspect-ratio: 1;
+      margin: 0.42rem auto 0;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, #fff 25%, #f1f1f1 25%, #f1f1f1 50%, #fff 50%, #fff 75%, #f1f1f1 75%, #f1f1f1 100%);
+      background-size: 18px 18px;
+      border: 4px solid #fff;
+      outline: 1px solid rgba(0, 0, 0, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qr::after {
+      content: "PLACE FINAL QR";
+      position: absolute;
+      inset: auto 0 5px;
+      text-align: center;
+      font-size: 0.56rem;
+      letter-spacing: 0.05em;
+      color: #0f1f34;
+      font-weight: 700;
+    }
+
+    .quad-cell.rsvp p {
+      font-size: 0.7rem;
+      line-height: 1.3;
+    }
+
+    .guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .trim {
+      position: absolute;
+      inset: 0.125in;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 9px;
+    }
+
+    .safe {
+      position: absolute;
+      inset: calc(0.125in + 0.25in);
+      border: 1px dashed rgba(247, 212, 131, 0.34);
+      border-radius: 8px;
+    }
+
+    .legend {
+      margin-top: 0.85rem;
+      text-align: center;
+      color: #d6e6ff;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .front { grid-template-columns: 1fr; }
+      .quad-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .quad-cell { border-left: 0 !important; }
+      .quad-cell + .quad-cell { border-top: 1px solid rgba(247, 212, 131, 0.3); }
+    }
+
+    @media print {
+      @page { size: 9in 6in; margin: 0; }
+      body { padding: 0; background: #fff; }
+      .header, .legend { display: none; }
+      .grid { display: block; }
+      .side {
+        width: 9in;
+        height: 6in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        margin: 0;
+      }
+      .side:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>Grace Prep 40 Points Invitation Mockup V06</h1>
+      <p>Save-the-date style front with headline + 2x2 detailed back.</p>
+    </header>
+
+    <main class="grid">
+      <section class="side" aria-label="Front invitation side">
+        <div class="label">Front</div>
+        <div class="version-stamp">V06</div>
+        <div class="front">
+          <div class="hero">
+            <p class="kicker">A Night to Celebrate Truth-Filled Education</p>
+            <h2>One Night in Egypt</h2>
+            <p class="date">March 26, 2026</p>
+            <p class="front-subtitle">40 Points Fundraiser</p>
+          </div>
+
+          <div class="logo-lockup" aria-label="Grace Prep logo lockup">
+            <img src="Grace-Prep-Logo.png" alt="Grace Prep logo" />
+          </div>
+        </div>
+        <div class="guides">
+          <div class="trim"></div>
+          <div class="safe"></div>
+        </div>
+      </section>
+
+      <section class="side" aria-label="Back RSVP side">
+        <div class="label">Back</div>
+        <div class="back">
+          <div class="back-grid">
+            <div class="row top-row">
+              <h2>Are you in?</h2>
+              <p>RSVP by Monday, March 16, 2026 and join us for an unforgettable night.</p>
+            </div>
+
+            <div class="quad-grid">
+              <div class="quad-cell rsvp">
+                <h3>RSVP</h3>
+                <p>Scan to reserve your place for the celebration.</p>
+                <div class="qr" aria-label="QR code placeholder"></div>
+                <p class="small">Submit early to help us plan seating and dessert service.</p>
+              </div>
+              <div class="quad-cell">
+                <h3>Event Details</h3>
+                <p>
+                  40 Points Fundraiser<br />
+                  Thursday, March 26, 2026<br />
+                  Starting at 7:00 PM
+                </p>
+                <p class="small">
+                  Grace Prep High School<br />
+                  848 Science Park Road<br />
+                  State College, PA 16803
+                </p>
+                <p class="small">
+                  Dessert, student-led worship, and an opportunity to support Christian education.
+                </p>
+              </div>
+              <div class="quad-cell">
+                <h3>Vision in Action</h3>
+                <p>
+                  This year's Grace Prep 40 Points Celebration invites you to experience the school's guiding 40 Points of
+                  Grace in action, share the vision for Christ-centered education, and participate in God's provision for
+                  the next generation.
+                </p>
+              </div>
+              <div class="quad-cell">
+                <h3>Impact & Goal</h3>
+                <p>
+                  Through testimonies and a compelling state of education address, we'll showcase how God is using Grace
+                  Prep to raise up students with an intelligent faith and a bold witness.
+                </p>
+                <p class="small">
+                  For 21 years, the 40 Points have shaped every decision and classroom. Join us as we step out in faith to
+                  meet our annual tuition assistance goal for future students.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="guides">
+          <div class="trim"></div>
+          <div class="safe"></div>
+        </div>
+      </section>
+    </main>
+
+    <p class="legend">Dashed white = trim line (inside bleed) • dashed gold = text safe area</p>
+  </div>
+</body>
+</html>
